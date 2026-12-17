@@ -47,3 +47,9 @@ data/partA-crawl/
 venv/
 __pycache__/
 .ipynb_checkpoints/
+
+# Local files
+docs/assignment.md
+
+# Agents
+CLAUDE.md
