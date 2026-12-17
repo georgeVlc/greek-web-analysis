@@ -1,0 +1,49 @@
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Databases and database sidecars
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+
+# Generated outputs and representations
+output/
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.parquet
+
+# Downloads and local credentials
+*.zip
+*.gz
+.env
+.env.*
+!.env.example
+
+# Large local Part A snapshots
+data/partA-crawl/
+
+# Generated data
+output/
+data/partA-crawl/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Local environments
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
