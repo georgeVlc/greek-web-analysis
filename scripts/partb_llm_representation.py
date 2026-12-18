@@ -27,6 +27,8 @@ import urllib.request
 
 import numpy as np
 import pandas as pd
+from sklearn.cluster import MiniBatchKMeans
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.preprocessing import normalize
 
 import partb_representations as rep
@@ -297,6 +299,42 @@ def mean_cosine(X):
 
 # ---------------------------------------------------------------- search ----
 
+def probe(train, test, ks=(12,24,40), seed=SEED, silhouette_n=500):
+    """Fixed clustering probe for tuning; NOT the final Step 3 benchmark.
+
+    Frozen copy of partb_representations.probe as used for the published LLM
+    search. Kept here so later changes to the shared probe cannot alter how the
+    LLM configuration was selected. Do not edit.
+    """
+    rows=[]
+    for k in ks:
+        if min(train.shape[0],test.shape[0]) <= k:
+            continue
+        start=time.perf_counter()
+        runs=[]
+        for s in (seed,seed+1):
+            model=MiniBatchKMeans(n_clusters=k,random_state=s,n_init=3,
+                                  batch_size=min(512,train.shape[0]),max_iter=100)
+            model.fit(train)
+            runs.append(model.predict(test))
+        y=runs[0]
+        unique, counts=np.unique(y,return_counts=True)
+        sil=float("nan")
+        if 1<len(unique)<len(y):
+            sil=float(silhouette_score(test,y,metric="cosine",
+                  sample_size=min(silhouette_n,len(y)),random_state=seed))
+        stability=float(np.mean([adjusted_rand_score(runs[0],rr) for rr in runs[1:]]))
+        biggest=counts.max()/len(y)
+        tiny=float(np.mean(counts<max(2,round(.001*len(y)))))
+        # Diagnostic only. Do not compare raw scores ACROSS feature spaces.
+        utility=(sil if np.isfinite(sil) else -1.) + .1*stability-.2*max(0,biggest-.5)-.02*tiny
+        rows.append({"k":k,"silhouette":round(sil,5),"stability_ari":round(stability,5),
+                     "largest_cluster":round(biggest,4),"tiny_cluster_fraction":round(tiny,4),
+                     "score_within_family":round(float(utility),5),
+                     "seconds":round(time.perf_counter()-start,1)})
+    return rows
+
+
 def pilot_split(hosts):
     """Same 70/30 keyed-hash split as rep.dense_search, for matched probes."""
     hosts = sorted(hosts)
@@ -312,7 +350,7 @@ def llm_search(sample, policy, idf, models, depths=(.5, .75, 1.0), with_host=(Fa
     """Grid over model x token window x layer depth x pooling x postprocessing.
 
     models maps a model name to the token windows to try. One forward pass gives
-    all depths and poolings. Each config is scored with the shared rep.probe on
+    all depths and poolings. Each config is scored with the frozen probe above on
     the pilot's 70/30 split. full_run_hours projects the measured encoding time
     to the whole corpus, scaled by the share of layers an early exit would run."""
     hosts, tr, te = pilot_split(sample)
@@ -339,7 +377,7 @@ def llm_search(sample, policy, idf, models, depths=(.5, .75, 1.0), with_host=(Fa
                 for (layer, pooling), raw in X.items():
                     variants = {"raw": raw, "standardised": standardise(raw, fit_standardiser(raw[tr]))}
                     for post, vecs in variants.items():
-                        for score in rep.probe(vecs[tr], vecs[te], ks):
+                        for score in probe(vecs[tr], vecs[te], ks):
                             rows.append({**base, "layer": layer, "total_layers": total,
                                          "depth": round(layer / total, 3),
                                          "full_run_hours": round(hours * layer / total, 2),
@@ -384,7 +422,7 @@ def llm_validate(train_sample, val_sample, selection, idf, batch_tokens=16384):
     free_llm(llm)
     stats = fit_standardiser(Xtr)
     Xtr, Xval = standardise(Xtr, stats), standardise(Xval, stats)
-    return rep.probe(Xtr, Xval, (selection["k"],)), Xval, stats
+    return probe(Xtr, Xval, (selection["k"],)), Xval, stats
 
 
 def rows_of(manifest, vectors, hosts):
