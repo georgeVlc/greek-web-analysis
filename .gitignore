@@ -54,3 +54,19 @@ build/
 
 # Extracted copy of the compact bundle (duplicate of scripts/ and notebooks/)
 /greek_web_stage2_compact_bundle/
+
+# Generated outputs, downloads, and local Part A snapshots (from main)
+output/
+data/partA-crawl/
+*.sqlite
+*.sqlite3-*
+*.db-wal
+*.db-shm
+*.pkl
+*.gz
+
+# Local files
+docs/assignment.md
+
+# Agents
+CLAUDE.md
