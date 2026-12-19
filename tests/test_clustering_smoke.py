@@ -29,6 +29,11 @@ with tempfile.TemporaryDirectory() as td:
         assert abs(pc.cosine_silhouette(X, y) - want) < 1e-4
         assert abs(pc.cosine_silhouette(sparse.csr_matrix(X), y) - want) < 1e-4
 
+    # Identical sites split between clusters must not blow up the silhouette.
+    D = np.repeat(X[:20], 4, axis=0); y = np.arange(80) // 2
+    assert abs(pc.cosine_silhouette(D, y)) < 1e-6
+    assert -1 <= pc.cosine_silhouette(np.vstack([X, D]), np.r_[truth, 10 + y]) <= 1
+
     # Noise is excluded from the metrics and counted.
     part = truth.copy(); part[:60] = -1; r = pc.evaluate_labels(X, part)
     assert abs(r['noise'] - .1) < 1e-9 and r['k'] == k
@@ -44,11 +49,20 @@ with tempfile.TemporaryDirectory() as td:
     pc.run_kmeans(b, X, 'E5', k, 2); assert path[0].stat().st_mtime_ns == stamp, 'cache was not used'
     path[1].unlink(); pc.run_kmeans(b, X, 'E5', k, 2); assert (b.labels(r['name']) == first).all()
 
+    # Leiden recovers the blobs (several communities per blob are allowed), and neighbours exclude the site itself.
+    I = pc.neighbours(b, 'E5'); assert I.shape == (n, 40) and not (I == np.arange(n)[:, None]).any()
+    assert pc.neighbour_recall(b, 'E5', 100) > .95
+    for seed in (1, 2):
+        for kw in ({}, dict(mode='mutual'), dict(weights='cosine')):
+            pc.run_leiden(b, 'E5', 20, seed, gammas=(.25,), **kw)
+            y = b.labels(pc.run_name('E5', 'Leiden', pc.leiden_setting(20, .25, **kw), seed))
+            assert all(len(set(truth[y == c])) == 1 for c in set(y)), 'a community mixes blobs'
+
     # The subcluster cap skips and logs the fit.
     pc.run_birch(b, X, 'E5', .01, 1, ks=(k,), cap=50)
     s = pc.summarise(b)
     assert s.status.str.contains('too many').sum() == 1
-    choice = pc.select(s); assert set(choice.algorithm) == {'KMeans', 'BIRCH'}
+    choice = pc.select(s); assert set(choice.algorithm) == {'KMeans', 'BIRCH', 'Leiden'}
     assert all(b.labels(pc.final_run(b.runs(), c)).shape == (n,) for c in choice.to_dict('records'))
 
     P = sparse.csr_matrix(np.eye(k, dtype=np.float32)[truth])
