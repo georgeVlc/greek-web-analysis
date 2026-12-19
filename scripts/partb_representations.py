@@ -195,14 +195,14 @@ def transform_sparse(models,texts,hosts):
 
 def probe(train,test,ks=(12,24,40),repeats=3,seed=SEED):
     rng=np.random.default_rng(seed+173)
-    idx=np.sort(rng.choice(len(test),min(len(test),350),replace=False))
+    idx=np.sort(rng.choice(test.shape[0],min(test.shape[0],350),replace=False))
     rows=[]
     for k in ks:
-        if min(int(len(train)*.8),len(test))<=k: continue
+        if min(int(train.shape[0]*.8),test.shape[0])<=k: continue
         start=time.perf_counter(); labels=[]; sils=[]; big=[]; tiny=[]; realized=[]
         for r in range(repeats):
             draw=np.random.default_rng(seed+r*67)
-            chosen=np.sort(draw.choice(len(train),size=max(k+2,int(len(train)*.8)),replace=False))
+            chosen=np.sort(draw.choice(train.shape[0],size=max(k+2,int(train.shape[0]*.8)),replace=False))
             km=MiniBatchKMeans(n_clusters=int(k),random_state=seed+r*997,n_init=2,
                  batch_size=min(512,len(chosen)),max_iter=110,reassignment_ratio=.005)
             km.fit(train[chosen]); y=km.predict(test); labels.append(y)
