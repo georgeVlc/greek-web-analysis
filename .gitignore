@@ -1,52 +1,69 @@
-
-# Python
+# Python environments, bytecode, and tooling caches
 .venv/
 venv/
+env/
+ENV/
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
 .pytest_cache/
+.mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
 
-# Databases and database sidecars
-*.sqlite
-*.sqlite3
-*.sqlite3-*
-*.db
-*.db-wal
-*.db-shm
-
-# Generated outputs and representations
-output/
-*.npy
-*.npz
-*.pkl
-*.joblib
-*.parquet
-
-# Downloads and local credentials
-*.zip
-*.gz
+# Machine-specific settings and credentials
 .env
 .env.*
 !.env.example
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
 
-# Large local Part A snapshots
-data/partA-crawl/
+# Backups and temporary files
+*.backup
+*.bak
+*.tmp
+*.log
+.cache/
+.tmp/
 
-# Generated data
+# Generated corpus, embeddings, clustering caches, and SQLite WAL/SHM
+# Source notebooks/scripts and data/Greek-Web-Domains-main/ remain tracked.
+/output/partb/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+*.joblib
+*.npy
+*.npz
+*.parquet
+
+# Large distributable assets: keep these on GitHub Releases, not in Git
+/release-assets/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Extracted copy of the compact bundle (duplicate of scripts/ and notebooks/)
+/greek_web_stage2_compact_bundle/
+
+# Generated outputs, downloads, and local Part A snapshots (from main)
 output/
 data/partA-crawl/
 *.sqlite
-*.sqlite3
 *.sqlite3-*
-*.db
-
-# Local environments
-.venv/
-venv/
-__pycache__/
-.ipynb_checkpoints/
+*.db-wal
+*.db-shm
+*.pkl
+*.gz
 
 # Local files
 docs/assignment.md
