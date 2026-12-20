@@ -4,7 +4,7 @@ Phase 1: a disk-backed, reproducible corpus of the shared Greek-web domain lists
 
 ## Setup
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and a C++ compiler, because `hnswlib` is built from source during `uv sync`. On Ubuntu or WSL: `sudo apt install build-essential`.
 
 ```bash
 # Run from the extracted greek-web-partb directory

@@ -2,7 +2,7 @@
 
 1. Extract the ZIP and open a terminal in its root directory.
 2. Put the shared team's `.txt` lists under `data/`.
-3. Run `uv sync`.
+3. Install a C++ compiler if you have none (`sudo apt install build-essential` on Ubuntu or WSL; `hnswlib` is built from source), then run `uv sync`.
 4. Run `uv run python -m ipykernel install --user --name greek-web-partb --display-name "Greek Web Part B (uv)"`.
 5. Run `uv run python scripts/partb_corpus.py ingest --shared data`.
 6. Optionally import cached Part A homepages with `reuse --part-a-db ...`.
