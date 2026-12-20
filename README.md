@@ -1,115 +1,88 @@
-# Greek Web — Assignment II, Part B
+# Greek Web — Assignment II: Clustering the Greek Web
 
-Phase 1: a disk-backed, reproducible corpus of the shared Greek-web domain lists, collected website text and exploratory analysis.
+A reproducible study of how Greek-web domains can be grouped by the subjects of their collected website text. We compare **lexical TF-IDF**, **multilingual E5-small embeddings**, and **Qwen3-0.6B hidden-state embeddings**, apply documented preprocessing, and benchmark **K-Means, BIRCH, and Leiden** on the same websites.
+
+For the experimental rationale, figures, parameter choices, results, trade-offs, and limitations, see **[Report_Presentation.pdf](Report_Presentation.pdf)**. The report is the main narrative; executed notebooks and scripts retain detailed evidence.
+
+## Status and scope
+
+| Stage | Status |
+| --- | --- |
+| Corpus collection and exploratory data analysis | Completed |
+| TF-IDF and dense embeddings; additional Qwen representation | Completed |
+| Preprocessing and aligned feature export | Completed |
+| Full-corpus clustering benchmark | Completed |
+| Independent human annotation of 200 sites and external validation | **Pending** |
+| Separate LLM-assisted cluster naming and human verification | **Pending** |
+
+The shared source inventory contains **214,389 distinct domains** from six team lists. **188,945** have usable collected text; the aligned clustering population is **188,924** after excluding 21 zero-vector TF-IDF sites. All three processed representations and their full-corpus cluster assignments refer to the **same 188,924 hostnames in the same order**. These counts describe the saved study, not a live crawl.
+
+The benchmark explores internal clustering quality and reproducibility. **It does not yet establish which method best matches human website topics.** That requires the reserved, independently annotated 200-site cohort.
 
 ## Setup
 
-Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and a C++ compiler, because `hnswlib` is built from source during `uv sync`. On Ubuntu or WSL: `sudo apt install build-essential`.
+Target environment: **Linux x86_64, Python 3.12 and [uv](https://docs.astral.sh/uv/)**. A C/C++ toolchain is needed for compiled dependencies such as `hnswlib`. CUDA acceleration is useful for regenerating dense embeddings but is not necessary to read saved notebooks and reports.
 
 ```bash
-# Run from the extracted greek-web-partb directory
-uv sync
+# Ubuntu/Debian, only if a compiler is missing:
+sudo apt install build-essential
+
+# From the repository root:
+uv sync --locked
 uv run python -m ipykernel install --user --name greek-web-partb --display-name "Greek Web Part B (uv)"
+uv run jupyter lab
 ```
 
-The notebook is `notebooks/01_corpus_eda.ipynb`. Open it using `uv run jupyter lab`, then select **Greek Web Part B (uv)** as the kernel. Running the notebook does not scrape the web; it reads small SQL aggregates from the corpus database.
+Open the notebooks with the registered kernel. **Do not use “Run All” indiscriminately:** rebuilding Qwen embeddings, the corpus, or full-corpus graphs is expensive and some historical experiments require caches that are not in Git.
 
-## 1. Domain lists
+## Notebooks: what to open
 
-Put **every team's .txt file** in `data/`, including any numbered splits. Files may also be in subfolders. Each input line should contain one domain; the parser also recognizes `https://...` URLs and normalizes them. It keeps source-file attribution. Do not copy Part A exports into `data/` unless they really are the team's contribution to the official shared repository.
+| Notebook | Purpose |
+| --- | --- |
+| `notebooks/01b_text_corpus_eda_revised.ipynb` | Corpus coverage, page availability, quality and page-selection evidence |
+| `notebooks/02_three_representations_deep_evidence.ipynb` | Matched TF-IDF/E5/Qwen representation diagnostics and comparisons |
+| `notebooks/02b_llm_representation.ipynb` | Historical Qwen model, prompt, pooling and token-budget experiments; some search caches are external |
+| `notebooks/03_preprocessing_full_audit.ipynb` | Duplicates, outliers, dimensionality reduction, sensitivity and processed-feature export |
+| `notebooks/04_clustering_benchmark.ipynb` | Main Step 3 full-corpus K-Means/BIRCH/Leiden benchmark and interpretation |
+| `notebooks/04a_graph_leiden_benchmark.ipynb` | In-depth Leiden graph construction, tuning, and sensitivity experiments |
+| `notebooks/01_corpus_eda.ipynb` | Historical collection-stage notebook; its former `scripts/partb_corpus.py` dependency is no longer tracked |
 
-```bash
-uv run python scripts/partb_corpus.py ingest --shared data --db output/partb/corpus.sqlite3
+Core implementations are under `scripts/`: `partb_representations.py`, `partb_llm_representation.py`, `partb_preprocessing.py`, `partb_clustering.py`, and `partb_fetch_text_complete.py`. The `cleanup_greek_web.py` script supports conservative maintenance of local generated artifacts.
+
+## Data, artifacts, and reproducibility
+
+The six original team lists are tracked under `data/Greek-Web-Domains-main/`. Generated databases, embeddings, label arrays and caches are **not tracked in Git**; see `.gitignore`. Do not assume that cloning the repository downloads these large files.
+
+Important local paths, when the relevant outputs have been restored or generated:
+
+```text
+output/partb/domains.sqlite3                 # Domain inventory
+output/partb/site_text.sqlite3               # Saved extracted webpage text
+output/partb/representations/manifest.csv    # Frozen representation row order and splits
+output/partb/representations/tfidf/          # Sparse TF-IDF shards
+output/partb/representations/dense/          # E5 vectors
+output/partb/representations/llm/            # Qwen vectors
+output/partb/preprocessing_v2/final/         # Retained manifest, row mapping, processed matrices
+output/partb/clustering/                     # Benchmark run records and full-corpus cluster labels
 ```
 
-The default is the **full domain set**. In the event that the full dataset is too large to scrape, choose a fixed-seed, uniformly hash-ranked random subset *of all deduplicated domains*:
+Recover released datasets and saved outputs from the repository's [GitHub Releases](https://github.com/georgeVlc/greek-web-analysis/releases) as needed. Releases include the corpus, representation exports and clustering artifacts. `corpus-v1.sha256` is preserved to verify corpus-file integrity; maintain the published manifests and SHA-256 checks before reusing local downloads.
 
-```bash
-uv run python scripts/partb_corpus.py ingest --shared data --sample-size 50000
-```
-
-Do not do this until all lists have been imported; report the number of unique domains and the selected fraction. To change the sample size later, rerun `ingest` with the same seed. Input-file ingestion commits every 5,000 lines; if interrupted, rerunning resumes at the last committed line.
-
-Each original domain appears once in `domains` after case, IDNA, trailing-dot and `www.` normalization. Other subdomains are retained as separate host identities, since they may represent genuinely different websites. The Public Suffix List is bundled via `tldextract` and the extractor does not update it from the network.
-
-## 2. Reuse Part A text where available
-
-The Part A crawler may already contain compressed homepage text for some domains. Reusing it saves web requests, time and space:
-
-```bash
-uv run python scripts/partb_corpus.py reuse \
-  --part-a-db /absolute/path/to/part-a/output/final-verification-20261208.sqlite3
-```
-
-This copies only matching website homepages with at least 30 words. It never modifies the Part A database. The site still gets crawled for its internal pages later.
-
-## 3. Fetch missing homepages and internal pages
-
-Use a real contact in the User-Agent, with polite delays, bounded concurrency and a disk-space reserve.
-
-```bash
-uv run python scripts/partb_corpus.py crawl \
-  --user-agent 'GreekAcademicResearchBot/0.1 (+mailto:YOUR-REAL-EMAIL)' \
-  --workers 8 \
-  --pages-per-site 5 \
-  --site-delay 1 \
-  --min-free-gb 12 \
-  --progress-every 250
-```
-
-The tool respects `robots.txt` and per-site crawl delays, refuses cross-domain redirects, limits HTML download sizes, and saves each usable page's extracted text as a gzip-compressed SQLite BLOB. It uses no Scrapy `JOBDIR`, accumulated raw HTML or per-job snapshots. It also retains actual outgoing domain links observed in inspected pages, without claiming these are a complete web graph.
-
-The crawler is resumable: completed websites are skipped. Press Ctrl+C once to stop gracefully. To retry failed sites later, add `--retry-failed`. For an initial small network check, add `--max-sites 100`. Be aware that the actual Part B requirement is to cover as much of the **shared** list as possible; an initial test is not a substitute for full coverage.
-
-`pages_per_site` is a crawl cap, **not** an automatically optimal aggregation weight. The collector stores individual page text, word counts, Greek proportion, main-text/visible-text ratio, lexical diversity, novelty relative to the homepage, content hashes and provenance. We will choose page weighting and aggregation during the representation benchmark rather than discarding pages now.
-
-## 4. Audit duplicates and explore
-
-```bash
-# Fast, conservative name-variant candidates, not an exhaustive similarity join
-uv run python scripts/partb_corpus.py name-variants
-
-# After collecting page text: possible near-identical homepages, SimHash-based
-uv run python scripts/partb_corpus.py near-duplicates --min-words 120
-
-# Machine-readable JSON report and short textual summary
-uv run python scripts/partb_corpus.py report
-
-# Notebook reads the same database and produces the titled EDA plots with captions
-uv run jupyter lab notebooks/01_corpus_eda.ipynb
-```
-
-**Near-duplicates are only flagged, never automatically merged.** Exact shared-list repetitions, domain-name variants and near-identical page contents are distinct phenomena. False positives are possible, especially for templated websites; review the paired examples before excluding anything.
-
-## Files and disk usage
-
-The project creates only the artifacts needed for this phase:
-
-- `output/partb/corpus.sqlite3`: **single authoritative dataset**, including source provenance, compact per-page text, pages' quality statistics and observed links.
-- `output/partb/eda/`: small JSON/text report and optional near-duplicate TSVs.
-- `output/partb/figures/`: only the PNG/PDF figures actually produced by the notebook (set `SAVE_FIGURES=False` to skip exporting).
-- `data/*.txt`: the original domain lists, kept as provided.
-
-It **does not** download the GitHub repository, clone Part A, create separate SQLite files per team, save raw HTML, or duplicate the entire text corpus. If a separate one-row-per-site document file is later needed for representations, there is an **optional streaming export**, not run by default:
-
-```bash
-uv run python scripts/partb_corpus.py export --only-with-text \
-  --out output/partb/websites.jsonl.gz
-```
-
-That JSONL.gz can be read in chunks; one row per domain includes a combined text document. The original, unaggregated page texts remain in SQLite so we can tune how to combine them.
-
-## Reproducibility and methodological cautions
-
-- Use only the shared domain collection as the sampling frame. If sampling is necessary, select by the fixed hash seed over all normalized domains, not by whether they happen to end in `.gr` or were accepted in Part A.
-- Domain endings do not prove content language. The corpus may include unavailable or non-Greek sites; report these failures honestly.
-- Internal pages are selected by a documented URL/link heuristic, not random page sampling. Coverage and selection bias are limitations.
-- Lexical novelty, word length and content-extraction ratio are *diagnostics*, not evidence of topic information. Comparing them to downstream cluster cohesion is a later experiment.
-- The recorded hyperlink network is incomplete, and only includes links actually observed during collection.
-- Don't tune preprocessing, category taxonomies or representations using the final 200 human-labeled examples as a test set; keep these annotations for independent external evaluation.
+To compare methods or perform the upcoming external validation, **join by hostname or verified row mapping**; do not rely on row numbers across independently generated files. The annotation cohort was reserved before clustering and must not be used to tune parameters.
 
 ## Testing
 
 ```bash
 uv run pytest -q
 ```
+
+The obsolete collection-stage test `tests/test_phase1.py` was removed because it imported `scripts/partb_corpus.py`, which is no longer in the repository. Remaining tests exercise the supported processing and clustering code. Some notebook smoke checks may produce non-interactive Matplotlib warnings.
+
+## Interpretation and limitations
+
+- Internal silhouette, stability, Davies–Bouldin, modularity, or cluster balance each measure **different properties**; no single one proves human-recognizable topics. Compare values only under appropriate common evaluation protocols.
+- TF-IDF can identify distinctive lexical subtopics; E5 encodes related wording; Qwen contributes a different contextual representation, but the representations use different text budgets and geometries.
+- Clustering algorithms can return different numbers of groups. Assess fragmentation, merging, stability and representative website text rather than matching cluster ID numbers.
+- The full-corpus benchmark is complete; the planned **independent two-person annotation of 200 sites** will supply external ARI/AMI and label-based plots. A later **LLM cluster-naming agent** is a separate task, not the same as generating Qwen embeddings.
+
+See the [analytical report](Report_Presentation.pdf) and the executed notebooks for exact sample sizes, settings, figures, and qualified conclusions.
