@@ -55,7 +55,7 @@ with 200 rows and columns `site_id,primary_topic`. The notebook then automatical
 
 1. All 200 Student A labels: topic counts, class imbalance, confidence, archived-page coverage, quality flags and review exceptions.
 2. Student A ↔ Student B: raw exact agreement, Cohen kappa and confusion plot (once available), and optional fine kappa.
-3. For **every** cached K-Means/BIRCH/Leiden fit: ARI, AMI, homogeneity, completeness, V-measure, pairwise co-assignment precision/recall/F1, cluster purity, number of clusters represented on the 200, noise rate, full-200 exception sensitivity. Separate selected-nine leaderboard and 95% site bootstrap intervals.
+3. For **every** cached K-Means/BIRCH/Leiden fit: ARI, AMI, homogeneity, completeness, V-measure, pairwise co-assignment precision/recall/F1, cluster purity, number of clusters represented on the 200, noise rate, full-200 exception sensitivity. Separate selected-nine leaderboard and approximate 95% site-resampling intervals (random half-samples without replacement).
 4. Nine vs 15 vs 26-topic sensitivity; no change to any saved clustering hyperparameter.
 5. Same-200 and full-corpus-sample cross-method ARI matrices. Formal comparisons of representation while holding algorithm fixed, and vice versa.
 6. Topic ↔ cluster contingency heatmaps, per-topic fragmentation, systematically ranked misleading websites, and shared-coordinate PCA visualizations of **the saved full-corpus cluster assignments** with the 200 human-labeled sites overlaid. Figure captions/descriptions explain 2D distortions and sampling limitations.
