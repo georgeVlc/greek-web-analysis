@@ -1,5 +1,5 @@
 ﻿site_id,primary_topic,confidence,secondary_topic,notes
-A001,INDUSTRY_ENERGY_AGRI,medium,ARTS_EVENTS,small workshop making cheap plates for smashing at celebrations; manufacturing vs party supply
+A001,INDUSTRY_ENERGY_AGRI,medium,ARTS_EVENTS,small workshop making cheap plates for smashing at celebrations
 A002,BUSINESS_FINANCE_FACILITY,high,,
 A003,BUILT_ENVIRONMENT,high,INDUSTRY_ENERGY_AGRI,
 A004,BUILT_ENVIRONMENT,high,,
@@ -7,23 +7,23 @@ A005,HEALTH_MEDICAL_THERAPY,high,,
 A006,MEDIA_INFORMATION,high,,
 A007,BUILT_ENVIRONMENT,high,,
 A008,BEAUTY_PERSONAL_CARE,high,,
-A009,FASHION_JEWELLERY_GIFTS,low,,women's fashion e-shop under construction; product stated
+A009,FASHION_JEWELLERY_GIFTS,low,,women's fashion e-shop under construction
 A010,MEDIA_INFORMATION,high,AUTOMOTIVE_MARINE,
 A011,MEDIA_INFORMATION,high,,
-A012,TECH_DIGITAL_ELECTRONICS,medium,BUSINESS_FINANCE_FACILITY,"POS paper rolls, invoice forms, labels, stationery; office consumables vs printing"
+A012,TECH_DIGITAL_ELECTRONICS,medium,BUSINESS_FINANCE_FACILITY,"POS paper rolls, invoice forms, labels, stationery
 A013,TECH_DIGITAL_ELECTRONICS,high,,
 A014,HEALTH_MEDICAL_THERAPY,high,,
 A015,TRAVEL_HOSPITALITY_FOOD,high,,
 A016,GAMBLING_BETTING,high,,
-A017,PUBLIC_CIVIC_NONPROFIT,medium,HEALTH_MEDICAL_THERAPY,addiction prevention centre (body with partners and board); prevention programmes vs health service
+A017,PUBLIC_CIVIC_NONPROFIT,medium,HEALTH_MEDICAL_THERAPY,addiction prevention centre (body with partners and board)
 A018,EDUCATION_TRAINING,high,,
 A019,TECH_DIGITAL_ELECTRONICS,high,,
 A020,BUSINESS_FINANCE_FACILITY,high,,
 A021,GAMBLING_BETTING,high,,
 A022,GAMBLING_BETTING,high,,
-A023,ARTS_EVENTS,medium,TRAVEL_HOSPITALITY_FOOD,hospitality conference and expo; event organiser for the hotel trade
+A023,ARTS_EVENTS,medium,TRAVEL_HOSPITALITY_FOOD,hospitality conference and expo
 A024,BUILT_ENVIRONMENT,high,,
-A025,PUBLIC_CIVIC_NONPROFIT,medium,MEDIA_INFORMATION,wireless community networks association; much of text is history of the movement
+A025,PUBLIC_CIVIC_NONPROFIT,medium,MEDIA_INFORMATION,wireless community networks association
 A026,BUILT_ENVIRONMENT,high,,
 A027,MEDIA_INFORMATION,high,,
 A028,TRAVEL_HOSPITALITY_FOOD,high,,
@@ -32,25 +32,25 @@ A030,HEALTH_MEDICAL_THERAPY,high,,
 A031,GAMBLING_BETTING,high,,
 A032,BUSINESS_FINANCE_FACILITY,high,,
 A033,PUBLIC_CIVIC_NONPROFIT,high,,
-A034,BUILT_ENVIRONMENT,low,HEALTH_MEDICAL_THERAPY,single product: alkaline ionizer water bottle with health claims; home goods vs wellness
-A035,INDUSTRY_ENERGY_AGRI,medium,TRAVEL_HOSPITALITY_FOOD,olive growers' company trading olive oil; farming vs food sales
+A034,BUILT_ENVIRONMENT,low,HEALTH_MEDICAL_THERAPY,single product: alkaline ionizer water bottle with health claims
+A035,INDUSTRY_ENERGY_AGRI,medium,TRAVEL_HOSPITALITY_FOOD,olive growers' company trading olive oil
 A036,BUSINESS_FINANCE_FACILITY,high,,
 A037,GAMBLING_BETTING,high,,
 A038,MEDIA_INFORMATION,medium,ARTS_EVENTS,blog of horror stories and humour articles
-A039,BUILT_ENVIRONMENT,high,,"pool construction and maintenance; no homepage saved, internal pages clear"
+A039,BUILT_ENVIRONMENT,high,,pool construction and maintenance
 A040,BUILT_ENVIRONMENT,high,,
-A041,TRAVEL_HOSPITALITY_FOOD,high,,"supermarket chain; no homepage saved, profile page clear"
+A041,TRAVEL_HOSPITALITY_FOOD,high,,supermarket chain
 A042,TRAVEL_HOSPITALITY_FOOD,high,,
 A043,AUTOMOTIVE_MARINE,high,,
-A044,INDUSTRY_ENERGY_AGRI,medium,TECH_DIGITAL_ELECTRONICS,hydroelectric energy and telecoms; energy leads the homepage; site dated 2015
-A045,ARTS_EVENTS,medium,FASHION_JEWELLERY_GIFTS,raku ceramics art; art studio vs selling decorative objects
+A044,INDUSTRY_ENERGY_AGRI,medium,TECH_DIGITAL_ELECTRONICS,hydroelectric energy and telecoms
+A045,ARTS_EVENTS,medium,FASHION_JEWELLERY_GIFTS,raku ceramics art
 A046,INSUFFICIENT,high,,
 A047,INSUFFICIENT,high,,
 A048,GAMBLING_BETTING,high,,
 A049,TECH_DIGITAL_ELECTRONICS,high,,
 A050,GAMBLING_BETTING,high,,
 A051,MEDIA_INFORMATION,high,,
-A052,SPORTS_OUTDOORS,medium,TRAVEL_HOSPITALITY_FOOD,"mountain guide, hiking and mountain biking trips; outdoor activity vs tourism"
+A052,SPORTS_OUTDOORS,medium,TRAVEL_HOSPITALITY_FOOD,"mountain guide, hiking and mountain biking trips"
 A053,TECH_DIGITAL_ELECTRONICS,high,,
 A054,BEAUTY_PERSONAL_CARE,high,,
 A055,SPORTS_OUTDOORS,high,,
@@ -63,45 +63,45 @@ A061,GAMBLING_BETTING,high,,
 A062,BUILT_ENVIRONMENT,high,,
 A063,MEDIA_INFORMATION,high,SPORTS_OUTDOORS,
 A064,INDUSTRY_ENERGY_AGRI,high,,
-A065,INDUSTRY_ENERGY_AGRI,medium,BUSINESS_FINANCE_FACILITY,heating oil and fuel distribution plus disinfection and pest control; fuel leads the homepage
+A065,INDUSTRY_ENERGY_AGRI,medium,BUSINESS_FINANCE_FACILITY,heating oil and fuel distribution plus disinfection and pest control
 A066,BUILT_ENVIRONMENT,high,,
 A067,AUTOMOTIVE_MARINE,high,,
 A068,BUILT_ENVIRONMENT,high,,
-A069,HEALTH_MEDICAL_THERAPY,medium,BEAUTY_PERSONAL_CARE,medical cosmetology clinics; medical vs beauty
-A070,MEDIA_INFORMATION,medium,PUBLIC_CIVIC_NONPROFIT,"village website of Idomeni: history, photos, articles; community site vs information"
-A071,BEAUTY_PERSONAL_CARE,medium,HEALTH_MEDICAL_THERAPY,"relaxation massage studio; wellness, not physio"
+A069,HEALTH_MEDICAL_THERAPY,medium,BEAUTY_PERSONAL_CARE,medical cosmetology clinics
+A070,MEDIA_INFORMATION,medium,PUBLIC_CIVIC_NONPROFIT,"village website of Idomeni: history, photos, articles"
+A071,BEAUTY_PERSONAL_CARE,medium,HEALTH_MEDICAL_THERAPY,"relaxation massage studio"
 A072,FASHION_JEWELLERY_GIFTS,high,,
 A073,MEDIA_INFORMATION,high,AUTOMOTIVE_MARINE,
 A074,OTHER,high,,escort services
-A075,FASHION_JEWELLERY_GIFTS,medium,,"crystals, minerals and stone jewellery shop; gifts vs other"
+A075,FASHION_JEWELLERY_GIFTS,medium,,"crystals, minerals and stone jewellery shop"
 A076,FASHION_JEWELLERY_GIFTS,high,,
 A077,BUILT_ENVIRONMENT,high,,
 A078,HEALTH_MEDICAL_THERAPY,high,,
 A079,GAMBLING_BETTING,high,,
 A080,HEALTH_MEDICAL_THERAPY,high,,
 A081,TECH_DIGITAL_ELECTRONICS,high,,
-A082,SPORTS_OUTDOORS,medium,ARTS_EVENTS,sailing training plus corporate sea events; sport vs events
+A082,SPORTS_OUTDOORS,medium,ARTS_EVENTS,sailing training plus corporate sea events
 A083,BEAUTY_PERSONAL_CARE,high,FASHION_JEWELLERY_GIFTS,
 A084,FASHION_JEWELLERY_GIFTS,high,,
 A085,PUBLIC_CIVIC_NONPROFIT,high,HEALTH_MEDICAL_THERAPY,
 A086,SPORTS_OUTDOORS,high,,
-A087,BUSINESS_FINANCE_FACILITY,medium,BUILT_ENVIRONMENT,"consultant engineers for licensing, fire safety, permits; consultancy vs engineering"
+A087,BUSINESS_FINANCE_FACILITY,medium,BUILT_ENVIRONMENT,"consultant engineers for licensing, fire safety, permits"
 A088,SPORTS_OUTDOORS,high,,
-A089,BEAUTY_PERSONAL_CARE,medium,INDUSTRY_ENERGY_AGRI,organic lavender essential oil and products; wellness products vs farm
+A089,BEAUTY_PERSONAL_CARE,medium,INDUSTRY_ENERGY_AGRI,organic lavender essential oil and products
 A090,TRAVEL_HOSPITALITY_FOOD,high,,
-A091,BUILT_ENVIRONMENT,low,SPORTS_OUTDOORS,"general e-shop: home products, kitchenware, fitness gear, personal care; no single core"
+A091,BUILT_ENVIRONMENT,low,SPORTS_OUTDOORS,"general e-shop: home products, kitchenware, fitness gear, personal care"
 A092,TRAVEL_HOSPITALITY_FOOD,medium,TECH_DIGITAL_ELECTRONICS,coffee distributor with machines and service for cafes and offices
 A093,TRAVEL_HOSPITALITY_FOOD,high,,
 A094,GAMBLING_BETTING,high,,
 A095,HEALTH_MEDICAL_THERAPY,high,,
 A096,INSUFFICIENT,high,,
-A097,TRAVEL_HOSPITALITY_FOOD,medium,INDUSTRY_ENERGY_AGRI,branded olive oil producer selling online; food vs farming
+A097,TRAVEL_HOSPITALITY_FOOD,medium,INDUSTRY_ENERGY_AGRI,branded olive oil producer selling online
 A098,BUILT_ENVIRONMENT,medium,INDUSTRY_ENERGY_AGRI,thermography inspections of buildings and industrial installations
-A099,PUBLIC_CIVIC_NONPROFIT,medium,HEALTH_MEDICAL_THERAPY,Hellenic Association for Anxiety Disorders; pages are mostly health information; template demo text
+A099,PUBLIC_CIVIC_NONPROFIT,medium,HEALTH_MEDICAL_THERAPY,Hellenic Association for Anxiety Disorders
 A100,TRAVEL_HOSPITALITY_FOOD,high,,
 A101,OTHER,medium,MEDIA_INFORMATION,books: publisher/bookshop e-shop
 A102,TECH_DIGITAL_ELECTRONICS,high,,
-A103,BUILT_ENVIRONMENT,medium,,"children's beds and bunk beds (furniture); very little text, no homepage"
+A103,BUILT_ENVIRONMENT,medium,,"children's beds and bunk beds (furniture)"
 A104,MEDIA_INFORMATION,medium,EDUCATION_TRAINING,news and announcements about vocational training schools
 A105,HEALTH_MEDICAL_THERAPY,high,,
 A106,BUILT_ENVIRONMENT,high,INDUSTRY_ENERGY_AGRI,
@@ -123,7 +123,7 @@ A121,BUILT_ENVIRONMENT,high,,
 A122,PUBLIC_CIVIC_NONPROFIT,high,,
 A123,BEAUTY_PERSONAL_CARE,high,,
 A124,BUILT_ENVIRONMENT,high,,
-A125,SPORTS_OUTDOORS,medium,AUTOMOTIVE_MARINE,inflatable boat owners' club; leisure club vs boats vs association
+A125,SPORTS_OUTDOORS,medium,AUTOMOTIVE_MARINE,inflatable boat owners' club
 A126,INDUSTRY_ENERGY_AGRI,high,,
 A127,AUTOMOTIVE_MARINE,high,,
 A128,MEDIA_INFORMATION,high,,
@@ -140,7 +140,7 @@ A138,FASHION_JEWELLERY_GIFTS,high,,
 A139,HEALTH_MEDICAL_THERAPY,high,,
 A140,BUILT_ENVIRONMENT,high,,
 A141,AUTOMOTIVE_MARINE,medium,BUILT_ENVIRONMENT,"technical store: lubricants, batteries, filters, plus home and garden items"
-A142,BUILT_ENVIRONMENT,medium,INDUSTRY_ENERGY_AGRI,solar water heaters; home equipment vs energy
+A142,BUILT_ENVIRONMENT,medium,INDUSTRY_ENERGY_AGRI,solar water heaters
 A143,FASHION_JEWELLERY_GIFTS,medium,ARTS_EVENTS,wedding and baptism favour supplies
 A144,BUSINESS_FINANCE_FACILITY,high,,
 A145,BUSINESS_FINANCE_FACILITY,high,,
@@ -148,22 +148,22 @@ A146,BUILT_ENVIRONMENT,high,,
 A147,GAMBLING_BETTING,high,,
 A148,TRAVEL_HOSPITALITY_FOOD,high,,
 A149,BUILT_ENVIRONMENT,high,,
-A150,FASHION_JEWELLERY_GIFTS,medium,TECH_DIGITAL_ELECTRONICS,"pens and office sets, personalised gifts; gifts vs office supplies"
+A150,FASHION_JEWELLERY_GIFTS,medium,TECH_DIGITAL_ELECTRONICS,"pens and office sets, personalised gifts"
 A151,BUSINESS_FINANCE_FACILITY,high,,
 A152,BUSINESS_FINANCE_FACILITY,high,,
 A153,TECH_DIGITAL_ELECTRONICS,high,,
-A154,FASHION_JEWELLERY_GIFTS,medium,BUSINESS_FINANCE_FACILITY,jewellery stores that also buy gold; gold buying leads the title
+A154,FASHION_JEWELLERY_GIFTS,medium,BUSINESS_FINANCE_FACILITY,jewellery stores that also buy gold
 A155,TECH_DIGITAL_ELECTRONICS,high,,
 A156,OTHER,high,,dog grooming
 A157,BEAUTY_PERSONAL_CARE,high,,
 A158,PUBLIC_CIVIC_NONPROFIT,high,,
 A159,BUSINESS_FINANCE_FACILITY,high,,
-A160,FASHION_JEWELLERY_GIFTS,medium,,"handmade candles, wax melts and charms; no homepage, blog page saved first"
+A160,FASHION_JEWELLERY_GIFTS,medium,,"handmade candles, wax melts and charms"
 A161,HEALTH_MEDICAL_THERAPY,medium,MEDIA_INFORMATION,pharmacy network with loyalty card and health information articles
 A162,TRAVEL_HOSPITALITY_FOOD,high,,
 A163,BUILT_ENVIRONMENT,high,,
 A164,BUILT_ENVIRONMENT,high,TECH_DIGITAL_ELECTRONICS,
-A165,MEDIA_INFORMATION,medium,,local news site; little text saved
+A165,MEDIA_INFORMATION,medium,,local news site
 A166,BUILT_ENVIRONMENT,high,,
 A167,OTHER,medium,EDUCATION_TRAINING,science and innovation pitch competition (Falling Walls Lab Greece)
 A168,BEAUTY_PERSONAL_CARE,high,,
@@ -176,26 +176,26 @@ A174,PUBLIC_CIVIC_NONPROFIT,high,,
 A175,GAMBLING_BETTING,high,,
 A176,BUILT_ENVIRONMENT,high,,
 A177,GAMBLING_BETTING,high,,
-A178,PUBLIC_CIVIC_NONPROFIT,medium,SPORTS_OUTDOORS,urban cycling association; advocacy group vs sport
-A179,MEDIA_INFORMATION,high,SPORTS_OUTDOORS,"amateur football coverage and broadcasts; no homepage, about page clear"
+A178,PUBLIC_CIVIC_NONPROFIT,medium,SPORTS_OUTDOORS,urban cycling association
+A179,MEDIA_INFORMATION,high,SPORTS_OUTDOORS,"amateur football coverage and broadcasts"
 A180,SPORTS_OUTDOORS,high,,
 A181,HEALTH_MEDICAL_THERAPY,high,,
 A182,HEALTH_MEDICAL_THERAPY,high,,
-A183,BUSINESS_FINANCE_FACILITY,medium,BUILT_ENVIRONMENT,signage design and manufacture; printing vs building fit-out
-A184,MEDIA_INFORMATION,medium,BUSINESS_FINANCE_FACILITY,"personal finance articles; no homepage, only article pages saved"
+A183,BUSINESS_FINANCE_FACILITY,medium,BUILT_ENVIRONMENT,signage design and manufacture
+A184,MEDIA_INFORMATION,medium,BUSINESS_FINANCE_FACILITY,"personal finance articles"
 A185,HEALTH_MEDICAL_THERAPY,high,,
 A186,GAMBLING_BETTING,high,,
-A187,BEAUTY_PERSONAL_CARE,low,,perfume bar stated in title only; rest is cookie text and a gift card
+A187,BEAUTY_PERSONAL_CARE,low,,perfume bar stated in title only
 A188,EDUCATION_TRAINING,high,,
 A189,BUSINESS_FINANCE_FACILITY,high,,
 A190,FASHION_JEWELLERY_GIFTS,medium,MEDIA_INFORMATION,fashion designer shop with fashion and celebrity blog
 A191,PUBLIC_CIVIC_NONPROFIT,high,HEALTH_MEDICAL_THERAPY,
 A192,INSUFFICIENT,high,,
 A193,ARTS_EVENTS,high,,
-A194,INDUSTRY_ENERGY_AGRI,medium,AUTOMOTIVE_MARINE,fuel company fleet card management; energy vs vehicle fleet vs payment
+A194,INDUSTRY_ENERGY_AGRI,medium,AUTOMOTIVE_MARINE,fuel company fleet card management
 A195,ARTS_EVENTS,high,,
 A196,GAMBLING_BETTING,high,,
 A197,INSUFFICIENT,high,,
 A198,GAMBLING_BETTING,high,,
 A199,GAMBLING_BETTING,high,,
-A200,AUTOMOTIVE_MARINE,low,,car engines stated in title only; body is cookie notice
+A200,AUTOMOTIVE_MARINE,low,,car engines stated in title only
