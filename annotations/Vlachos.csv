@@ -1,0 +1,201 @@
+site_id,primary_topic,confidence,rationale,quality_flags,specific_subtopic
+A001,INDUSTRY_ENERGY_AGRI,high,Πιάτα για σπάσιμο · Βιοτεχνία,,INDUSTRIAL_MANUFACTURING
+A002,BUSINESS_FINANCE_FACILITY,high,Πιστοποίηση · επιχειρηματικ · Great Place To Work,,PROFESSIONAL_BUSINESS
+A003,BUILT_ENVIRONMENT,medium,Μεταλλικά Κτίρια · Σύμμεικτες Κατασκευές,,CONSTRUCTION_DESIGN
+A004,BUILT_ENVIRONMENT,high,Τζάκια · Σόμπες · BBQ,,RETAIL_HOME_HARDWARE
+A005,HEALTH_MEDICAL_THERAPY,high,Χειρουργός · ιατρείο,NON_GREEK,MEDICAL_CARE
+A006,MEDIA_INFORMATION,high,Μετεωρολογικός σταθμός · πρόγνωση,,MEDIA_PUBLISHING
+A007,BUILT_ENVIRONMENT,high,Έπιπλα · ΕΠΙΠΛΑ · Στρώματα,,RETAIL_HOME_HARDWARE
+A008,BEAUTY_PERSONAL_CARE,high,Νύχια · Beauty Room,,BEAUTY_PERSONAL_SERVICES
+A009,FASHION_JEWELLERY_GIFTS,low,Woman Fashion · υπό κατασκευή,TEMPLATE_OR_PLACEHOLDER;LOW_CONTENT,RETAIL_FASHION_GIFTS
+A010,MEDIA_INFORMATION,high,Ηλεκτρικά οχήματα · ειδήσεις ταξινομήσεων,,MEDIA_PUBLISHING
+A011,MEDIA_INFORMATION,high,ενημερωτικ · Tou Andra,,MEDIA_PUBLISHING
+A012,TECH_DIGITAL_ELECTRONICS,high,Χαρτοταινιεσ · Γραφικη υλη · ρολα,,RETAIL_ELECTRONICS_OFFICE
+A013,TECH_DIGITAL_ELECTRONICS,high,Επισκευές Mac · αναβαθμίσεις υπολογιστών,,IT_DIGITAL
+A014,HEALTH_MEDICAL_THERAPY,high,Χειρουργός · Ιατρείο · Surgeon,,MEDICAL_CARE
+A015,TRAVEL_HOSPITALITY_FOOD,high,ενοικίαση αυτοκινήτων · Rent a Car · διακοπές,,TOURISM_TRAVEL
+A016,GAMBLING_BETTING,high,Casino · Καζίνο · μπόνους,DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A017,PUBLIC_CIVIC_NONPROFIT,medium,Κέντρο Πρόληψης Εξάρτησης · φορέας,,CIVIC_NONPROFIT
+A018,EDUCATION_TRAINING,high,φροντιστήριο · φροντιστηρίου · κατάρτιση,,EDUCATION_TRAINING
+A019,TECH_DIGITAL_ELECTRONICS,high,Κατασκευή ιστοσελίδων · e-shop · υπηρεσίες SEO,,IT_DIGITAL
+A020,BUSINESS_FINANCE_FACILITY,high,Λογιστικ · Λογιστικές Υπηρεσίες,,PROFESSIONAL_BUSINESS
+A021,GAMBLING_BETTING,high,Casino · καζίνο · στοιχήματος,,GAMBLING
+A022,GAMBLING_BETTING,high,Casino · Καζίνο · στοιχήματος,,GAMBLING
+A023,ARTS_EVENTS,high,CONFERENCE & EXPO · έκθεση,,ARTS_EVENTS
+A024,BUILT_ENVIRONMENT,high,ανακαινίσεις · κατασκευές · Κοπή Μπετόν,,CONSTRUCTION_DESIGN
+A025,PUBLIC_CIVIC_NONPROFIT,medium,Wireless Networks Association · μη κερδοσκοπικός σύλλογος,,CIVIC_NONPROFIT
+A026,BUILT_ENVIRONMENT,high,Οικοδομ · Κτιρίων,,CONSTRUCTION_DESIGN
+A027,MEDIA_INFORMATION,high,Ειδήσεις · ιστορίες · Συνεντεύξεις,,MEDIA_PUBLISHING
+A028,TRAVEL_HOSPITALITY_FOOD,high,Τσάι · κατάστημα ροφημάτων,,RETAIL_FOOD_BEVERAGE
+A029,BEAUTY_PERSONAL_CARE,high,Καλλυντικά · Σαπούνια · ΣΑΠΟΥΝΙ,,RETAIL_HEALTH_BEAUTY
+A030,HEALTH_MEDICAL_THERAPY,high,χειρουργός · Ουρολόγος · ιατρείο,,MEDICAL_CARE
+A031,GAMBLING_BETTING,high,Casino · Καζίνο · Μπόνους,,GAMBLING
+A032,BUSINESS_FINANCE_FACILITY,medium,Facility Management · Καθαρισμός · Απολυμάνσεις,,CLEANING_FACILITY
+A033,PUBLIC_CIVIC_NONPROFIT,high,Εταιρεία Αισθητηριακής Επιστήμης · SenSo,,CIVIC_NONPROFIT
+A034,BUILT_ENVIRONMENT,low,πώληση ειδικών μπουκαλιών · καταναλωτικό προϊόν,,RETAIL_HOME_HARDWARE
+A035,INDUSTRY_ENERGY_AGRI,medium,Αγρο · ενέργεια · ελαιόλαδο,,ENERGY_ENVIRONMENT_AGRI
+A036,BUSINESS_FINANCE_FACILITY,high,Outsourcing · διοικητικής υποστήριξης,,PROFESSIONAL_BUSINESS
+A037,GAMBLING_BETTING,high,Κορυφαία νόμιμα καζίνο · αξιολογήσεις,DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A038,MEDIA_INFORMATION,high,νέες ιστορίες · άρθρα,,MEDIA_PUBLISHING
+A039,BUILT_ENVIRONMENT,high,ανακατασκευή πισίνας · τεχνικές εργασίες,,BUILDING_TECHNICAL
+A040,BUILT_ENVIRONMENT,high,Ανακαινίσεις · Γυψοσανίδες · κατασκευές,,CONSTRUCTION_DESIGN
+A041,TRAVEL_HOSPITALITY_FOOD,high,Supermarket · Super Markets,,RETAIL_FOOD_BEVERAGE
+A042,TRAVEL_HOSPITALITY_FOOD,high,Ξενοδοχείο · Διαμονή · Hotel,,TOURISM_TRAVEL
+A043,AUTOMOTIVE_MARINE,high,αυτοκινήτου · Zefkas.gr - No.1 Eshop για εξωτερική & εσωτερική βελτίωση…,,AUTO_MARINE
+A044,INDUSTRY_ENERGY_AGRI,low,Ενέργεια · Greenware,,ENERGY_ENVIRONMENT_AGRI
+A045,ARTS_EVENTS,high,τέχνης · Raku,,ARTS_EVENTS
+A046,INSUFFICIENT,high,Account Suspended · δεν υπάρχει θέμα ιστοτόπου,TEMPLATE_OR_PLACEHOLDER,INSUFFICIENT
+A047,INSUFFICIENT,high,Πωλείται το Domain · δεν υπάρχει ιστοσελίδα,TEMPLATE_OR_PLACEHOLDER,INSUFFICIENT
+A048,GAMBLING_BETTING,high,casino · καζίνο · στοιχήματος,DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A049,TECH_DIGITAL_ELECTRONICS,medium,Επισκευές Laptop · ΑΙ,,IT_DIGITAL
+A050,GAMBLING_BETTING,high,Casino · Καζίνο · στοιχήματος,,GAMBLING
+A051,BUSINESS_FINANCE_FACILITY,low,Energy Media Group · διαφήμιση και υπηρεσίες,,PROFESSIONAL_BUSINESS
+A052,SPORTS_OUTDOORS,high,ορεινη ποδηλασια · Συνοδού Βουνού · ποδηλ,,SPORTS_RECREATION
+A053,TECH_DIGITAL_ELECTRONICS,high,Software · ανάπτυξη εφαρμογών · AI,,IT_DIGITAL
+A054,BEAUTY_PERSONAL_CARE,high,Νύχια · Micropixel,,BEAUTY_PERSONAL_SERVICES
+A055,SPORTS_OUTDOORS,high,Ακαδημία ποδοσφαίρου και τένις · προπονητές,,SPORTS_RECREATION
+A056,BEAUTY_PERSONAL_CARE,high,Ινστιτούτο Αισθητικής · Laser,,BEAUTY_PERSONAL_SERVICES
+A057,TRAVEL_HOSPITALITY_FOOD,high,ποτών · κρασιών · ζύθων,,RETAIL_FOOD_BEVERAGE
+A058,BUILT_ENVIRONMENT,low,ηλεκτρονικό κατάστημα · λύσεις για το σπίτι (σύντομα),TEMPLATE_OR_PLACEHOLDER;LOW_CONTENT,RETAIL_HOME_HARDWARE
+A059,ARTS_EVENTS,high,Music Studios,,ARTS_EVENTS
+A060,HEALTH_MEDICAL_THERAPY,high,Ψυχοθεραπεία · Ψυχοθεραπευτής · θεραπεία,,THERAPY_WELLNESS
+A061,GAMBLING_BETTING,high,Casino · καζίνο · Στοιχήματος,,GAMBLING
+A062,BUILT_ENVIRONMENT,high,ανελκυστήρες · ανελκυστήρων,,BUILDING_TECHNICAL
+A063,MEDIA_INFORMATION,high,Οπαδικά,,MEDIA_PUBLISHING
+A064,INDUSTRY_ENERGY_AGRI,high,Κατασκευή Πρεσσών · Πρέσες · βιομηχαν,,INDUSTRIAL_MANUFACTURING
+A065,INDUSTRY_ENERGY_AGRI,low,Πετρελαίου · πετρέλαιο · Αγρο,,ENERGY_ENVIRONMENT_AGRI
+A066,BUILT_ENVIRONMENT,high,Ανακαινίσεις · οικοδομ · κατασκευές,,CONSTRUCTION_DESIGN
+A067,AUTOMOTIVE_MARINE,high,αυτοκινήτου · ΑΥΤΟΚΙΝΗΤΩΝ · Μπαταρίες,,AUTO_MARINE
+A068,BUILT_ENVIRONMENT,high,Ανακαινίσεις · Οικοδομ · κατοικίες,,CONSTRUCTION_DESIGN
+A069,BEAUTY_PERSONAL_CARE,low,Εξειδικευμένα Ιατρεία Κοσμετολογίας · αισθητικές υπηρεσίες,,BEAUTY_PERSONAL_SERVICES
+A070,PUBLIC_CIVIC_NONPROFIT,high,Σύλλογος · Νοιάζομαι για το χωριό · κοινωνικ,,CIVIC_NONPROFIT
+A071,HEALTH_MEDICAL_THERAPY,medium,θεραπεία · μασάζ · massage,,THERAPY_WELLNESS
+A072,FASHION_JEWELLERY_GIFTS,high,Κοσμήματα · ΚΟΣΜΗΜΑΤΑ · Ρολόγια,,RETAIL_FASHION_GIFTS
+A073,MEDIA_INFORMATION,high,Άρθρα · Αρχική | MOTOMAG,,MEDIA_PUBLISHING
+A074,OTHER,medium,Escort Athens · υπηρεσίες συνοδών (εκτός taxonomy),,OTHER
+A075,FASHION_JEWELLERY_GIFTS,high,Κοσμήματα · Κατάστημα,,RETAIL_FASHION_GIFTS
+A076,FASHION_JEWELLERY_GIFTS,high,cadeauwinkel · δώρα και gadgets (ολλανδικά),NON_GREEK,RETAIL_FASHION_GIFTS
+A077,BUILT_ENVIRONMENT,high,Κατασκευές · Κεραμοσκεπές · Στέγες,,CONSTRUCTION_DESIGN
+A078,HEALTH_MEDICAL_THERAPY,high,λογοθεραπεία · αποκατάσταση · εργοθεραπεία,,THERAPY_WELLNESS
+A079,GAMBLING_BETTING,high,Στοιχήματος · στοιχηματικών,,GAMBLING
+A080,HEALTH_MEDICAL_THERAPY,high,Γιατρός στο Σπίτι,,MEDICAL_CARE
+A081,TECH_DIGITAL_ELECTRONICS,high,Κατασκευή Ιστοσελίδων · web εφαρμογών · ERP,,IT_DIGITAL
+A082,SPORTS_OUTDOORS,medium,Yachting · εκπαίδευση και εκδηλώσεις,,SPORTS_RECREATION
+A083,BEAUTY_PERSONAL_CARE,high,Περιποίηση Προσώπου · Περιποίηση · άρωμα,,RETAIL_HEALTH_BEAUTY
+A084,FASHION_JEWELLERY_GIFTS,high,Κοσμήματα · Παιδικά Ρούχα · Ρούχα,,RETAIL_FASHION_GIFTS
+A085,PUBLIC_CIVIC_NONPROFIT,high,κοινωνικ · Ίδρυμα Μολάων ¨Η Αγία Παρασκευή¨,,CIVIC_NONPROFIT
+A086,SPORTS_OUTDOORS,high,Βόλεϊ,,SPORTS_RECREATION
+A087,BUILT_ENVIRONMENT,high,κτιρίων · KVgroup.gr - Σύμβουλοι Μηχανικοί - Θεσσαλονίκη,,CONSTRUCTION_DESIGN
+A088,SPORTS_OUTDOORS,high,Γυμναστήριο · Step By Step,,SPORTS_RECREATION
+A089,BEAUTY_PERSONAL_CARE,high,άρωμα · Lavandula - Drops of Purple - Lavandula,,RETAIL_HEALTH_BEAUTY
+A090,TRAVEL_HOSPITALITY_FOOD,high,"διαμονή · Ξενώνας Αρχοντικό Πρεδάρη Γκούρα, Ορεινή Κορινθία, Φενεός, Λίμνη…",,TOURISM_TRAVEL
+A091,BUILT_ENVIRONMENT,high,"εργαλεία · entry.com.gr Όργανα Γυμναστικής, Είδη Κουζίνας, Προϊόντα…",,RETAIL_HOME_HARDWARE
+A092,TRAVEL_HOSPITALITY_FOOD,high,καφέσ · καφέ,,RETAIL_FOOD_BEVERAGE
+A093,TRAVEL_HOSPITALITY_FOOD,high,Ξενοδοχείο · Διαμονή · διακοπές,,TOURISM_TRAVEL
+A094,GAMBLING_BETTING,high,BetOnRed Casino · μπόνους (όχι το domain),DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A095,HEALTH_MEDICAL_THERAPY,high,ιατρείο · ιατρικό · Ambulance,,MEDICAL_CARE
+A096,INSUFFICIENT,high,κατοχύρωση domain · όχι περιεχόμενο υπηρεσίας,TEMPLATE_OR_PLACEHOLDER,INSUFFICIENT
+A097,TRAVEL_HOSPITALITY_FOOD,high,ελαιόλαδο · EPERION - Home,,RETAIL_FOOD_BEVERAGE
+A098,BUILT_ENVIRONMENT,high,εγκαταστάσεις · υδραυλικά · θέρμανση,,BUILDING_TECHNICAL
+A099,INSUFFICIENT,high,theme settings panel · demo purposes,TEMPLATE_OR_PLACEHOLDER;LOW_CONTENT,INSUFFICIENT
+A100,TRAVEL_HOSPITALITY_FOOD,high,Menu,,FOOD_SERVICE
+A101,INSUFFICIENT,high,account/login/cart template · δεν προκύπτει προϊόν,TEMPLATE_OR_PLACEHOLDER;LOW_CONTENT,INSUFFICIENT
+A102,TECH_DIGITAL_ELECTRONICS,high,αι · Prebook — Εφαρμογή κρατήσεων & online ραντεβού για επιχειρήσεις,,IT_DIGITAL
+A103,BUILT_ENVIRONMENT,medium,παιδικές κουκέτες · ξύλινα έπιπλα,,RETAIL_HOME_HARDWARE
+A104,MEDIA_INFORMATION,high,Title: mySaek - Νέα και ανακοινώσεις για τις ΣΑΕΚ,,MEDIA_PUBLISHING
+A105,HEALTH_MEDICAL_THERAPY,high,θεραπεία,,THERAPY_WELLNESS
+A106,BUILT_ENVIRONMENT,high,θέρμανση · Θερμοϋδραυλικά υλικά • Τεχνική υποστήριξη • Infotherm Σαμπάνογλου,,BUILDING_TECHNICAL
+A107,GAMBLING_BETTING,high,Casino · καζίνο · Μπόνους,,GAMBLING
+A108,ARTS_EVENTS,high,"τέχνες · Mobile Sound | ΕΚΔΗΛΩΣΕΙΣ, ΔΙΑΦΗΜΙΣΗ, ΙΣΤΟΣΕΛΙΔΕΣ, ΕΚΘΕΣΕΙΣ,…",,ARTS_EVENTS
+A109,FASHION_JEWELLERY_GIFTS,high,παιδικά ρούχα · Ρούχα · κατάστημα,,RETAIL_FASHION_GIFTS
+A110,EDUCATION_TRAINING,high,Φροντιστήριο · Εκπαίδευση · μαθήματα,,EDUCATION_TRAINING
+A111,SPORTS_OUTDOORS,high,σκάφη · Αρχική - mira-fishing.gr,,RETAIL_SPORT_OUTDOOR
+A112,INDUSTRY_ENERGY_AGRI,high,βιομηχαν · μηχανημάτων · παραγωγ,,INDUSTRIAL_MANUFACTURING
+A113,SPORTS_OUTDOORS,low,"GearUp · εξοπλισμός δύναμης, racks",,RETAIL_SPORT_OUTDOOR
+A114,HEALTH_MEDICAL_THERAPY,high,Ιατρείο · ιατρικές υπηρεσίες,,MEDICAL_CARE
+A115,TECH_DIGITAL_ELECTRONICS,high,ERP · ανάπτυξη λογισμικού,,IT_DIGITAL
+A116,BUILT_ENVIRONMENT,low,Επισκευές οικιακών συσκευών · Κλιματισμ · service,,BUILDING_TECHNICAL
+A117,BUSINESS_FINANCE_FACILITY,medium,Εταιρικές εκπαιδεύσεις · HR,,PROFESSIONAL_BUSINESS
+A118,FASHION_JEWELLERY_GIFTS,low,myzippy · παιδικά προϊόντα,,RETAIL_FASHION_GIFTS
+A119,SPORTS_OUTDOORS,medium,Kick Boxing · Boxing,,SPORTS_RECREATION
+A120,GAMBLING_BETTING,high,Pistolo Casino · όχι το domain name,DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A121,BUILT_ENVIRONMENT,medium,Μάρμαρα · σπίτια,,CONSTRUCTION_DESIGN
+A122,PUBLIC_CIVIC_NONPROFIT,high,κοινωνικ · εθελοντ,,CIVIC_NONPROFIT
+A123,BEAUTY_PERSONAL_CARE,high,Barbershop · υπηρεσίες κουρείου,,BEAUTY_PERSONAL_SERVICES
+A124,BUILT_ENVIRONMENT,high,μεταλλικά κτίρια · Κατασκευές · Κατοικίες,,CONSTRUCTION_DESIGN
+A125,SPORTS_OUTDOORS,high,Όμιλος Φουσκωτών Σκαφών · αθλητική/κοινωνική δράση,,SPORTS_RECREATION
+A126,INDUSTRY_ENERGY_AGRI,high,Χάλυβας · βιομηχαν,,INDUSTRIAL_MANUFACTURING
+A127,AUTOMOTIVE_MARINE,high,Σκάφη · Σκαφών · Marine,,AUTO_MARINE
+A128,MEDIA_INFORMATION,high,ιστορίες · Συνεντεύξεις · blog,,MEDIA_PUBLISHING
+A129,SPORTS_OUTDOORS,high,προπονήσεων · TaeKwonDo,,SPORTS_RECREATION
+A130,FASHION_JEWELLERY_GIFTS,high,Leather goods · κατάστημα · fashion,,RETAIL_FASHION_GIFTS
+A131,HEALTH_MEDICAL_THERAPY,high,διαγνωστικό · Κλινικό Εργαστήριο · MEDICAL,,MEDICAL_CARE
+A132,BUILT_ENVIRONMENT,high,ΚΟΥΡΤΙΝΟΞΥΛΑ · Κουρτίνες,,RETAIL_HOME_HARDWARE
+A133,ARTS_EVENTS,high,Ηχοσυστημάτων · Εκδηλώσεις · Wedding,,ARTS_EVENTS
+A134,BUILT_ENVIRONMENT,high,Οικοδομ · Κατασκευές · Κατοικίες,,CONSTRUCTION_DESIGN
+A135,HEALTH_MEDICAL_THERAPY,high,ιατρείο · ιατρικό · Εξωσωματική,,MEDICAL_CARE
+A136,FASHION_JEWELLERY_GIFTS,high,Κοσμήματα · ΚΟΣΜΗΜΑΤΑ · Ρολόγια,,RETAIL_FASHION_GIFTS
+A137,GAMBLING_BETTING,high,casino · Καζίνο · μπόνους,,GAMBLING
+A138,FASHION_JEWELLERY_GIFTS,high,Haute Couture,,RETAIL_FASHION_GIFTS
+A139,HEALTH_MEDICAL_THERAPY,high,Χειρουργός · ιατρείο · Surgeon,,MEDICAL_CARE
+A140,BUILT_ENVIRONMENT,high,κουφώματα · κατοικίες · Αρχιτεκτον,,CONSTRUCTION_DESIGN
+A141,AUTOMOTIVE_MARINE,low,ΑΥΤΟΚΙΝΗΤΩΝ · Μπαταρίες · Λιπαντικά,,AUTO_MARINE
+A142,INDUSTRY_ENERGY_AGRI,medium,SOLAR · Ηλιακοί Θερμοσίφωνες - BAUEnergy,,INDUSTRIAL_MANUFACTURING
+A143,FASHION_JEWELLERY_GIFTS,high,κοσμήματα · κατάστημα · Bombonieres,,RETAIL_FASHION_GIFTS
+A144,BUSINESS_FINANCE_FACILITY,high,λογιστικ · Λογιστικές υπηρεσίες · φορολογικών,,PROFESSIONAL_BUSINESS
+A145,BUSINESS_FINANCE_FACILITY,high,Απολυμάνσεις,,CLEANING_FACILITY
+A146,BUILT_ENVIRONMENT,high,Κατασκευές,,CONSTRUCTION_DESIGN
+A147,GAMBLING_BETTING,high,Kingdom Casino · παιχνίδια καζίνο,,GAMBLING
+A148,TRAVEL_HOSPITALITY_FOOD,high,ξενοδοχείο · διαμονή · Hotel,,TOURISM_TRAVEL
+A149,INDUSTRY_ENERGY_AGRI,medium,Μηχανολογικές Εφαρμογές,,INDUSTRIAL_MANUFACTURING
+A150,FASHION_JEWELLERY_GIFTS,low,δώρα · κατάστημα · GIFTS,,RETAIL_FASHION_GIFTS
+A151,BUSINESS_FINANCE_FACILITY,high,καθαρισμός · Πλύσιμο · σιδέρωμα,,CLEANING_FACILITY
+A152,BUSINESS_FINANCE_FACILITY,high,Δικηγορικό,,PROFESSIONAL_BUSINESS
+A153,TECH_DIGITAL_ELECTRONICS,high,BuildingSoft · τεχνικό λογισμικό CAD,,IT_DIGITAL
+A154,FASHION_JEWELLERY_GIFTS,high,κοσμήματα · ΚΟΣΜΗΜΑΤΑ · Δώρα,,RETAIL_FASHION_GIFTS
+A155,TECH_DIGITAL_ELECTRONICS,medium,5G · Cyber Security · ψηφιακές υποδομές,,IT_DIGITAL
+A156,OTHER,medium,περιποίηση σκύλου · υπηρεσία pet grooming,,OTHER
+A157,BEAUTY_PERSONAL_CARE,high,Καλλυντικά · Περιποίηση Προσώπου · Περιποίηση,,RETAIL_HEALTH_BEAUTY
+A158,PUBLIC_CIVIC_NONPROFIT,high,Δημοτική Επιχείρηση · Αρχική - Δ.Ε.Υ.Α. Πέλλας,,CIVIC_NONPROFIT
+A159,BUSINESS_FINANCE_FACILITY,high,Insurance · ασφαλισ,,FINANCE_INSURANCE
+A160,FASHION_JEWELLERY_GIFTS,low,Χειροποίητα Προϊόντα Τήνου · δώρα,,RETAIL_FASHION_GIFTS
+A161,BEAUTY_PERSONAL_CARE,high,Περιποίηση · Green Pharmacies - Ενημερωθείτε Υπεύθυνα!,,RETAIL_HEALTH_BEAUTY
+A162,TRAVEL_HOSPITALITY_FOOD,high,Ξενοδοχείο · διαμονή · διακοπές,,TOURISM_TRAVEL
+A163,BUILT_ENVIRONMENT,high,οικοδομ · κατασκευές · κατοικίες,,CONSTRUCTION_DESIGN
+A164,BUILT_ENVIRONMENT,high,εγκαταστάσεις · θέρμανση · κλιματισμ,,BUILDING_TECHNICAL
+A165,MEDIA_INFORMATION,high,Πολίτης Φωκίδας · άρθρα τοπικής επικαιρότητας,,MEDIA_PUBLISHING
+A166,BUILT_ENVIRONMENT,high,ΕΠΙΠΛΑ · ΝΗΡΕΑΣ,,RETAIL_HOME_HARDWARE
+A167,PUBLIC_CIVIC_NONPROFIT,high,Falling Walls Greece · επιστημονικός μη κερδοσκοπικός θεσμός,,CIVIC_NONPROFIT
+A168,BEAUTY_PERSONAL_CARE,high,Κέντρο Αισθητικής · Laser · peeling,,BEAUTY_PERSONAL_SERVICES
+A169,BUILT_ENVIRONMENT,high,Ανελκυστήρες · ανελκυστήρων · εγκαταστάσεις,,BUILDING_TECHNICAL
+A170,ARTS_EVENTS,high,τέχνες · Ζωγραφική · εκδηλώσεις,,ARTS_EVENTS
+A171,INDUSTRY_ENERGY_AGRI,medium,Γεωργικά Μηχανήματα · ανταλλακτικά,,INDUSTRIAL_MANUFACTURING
+A172,BUILT_ENVIRONMENT,high,κατασκευές · Κουφώματα · κτιρίων,,CONSTRUCTION_DESIGN
+A173,SPORTS_OUTDOORS,high,ποδόσφαιρο · ΑΘΛΗΤΙΚΟΥ ΣΥΛΛΟΓΟΥ,,SPORTS_RECREATION
+A174,PUBLIC_CIVIC_NONPROFIT,high,Επιμελητήριο,,CIVIC_NONPROFIT
+A175,GAMBLING_BETTING,high,Casino · καζίνο · στοιχήματος,,GAMBLING
+A176,BUILT_ENVIRONMENT,high,Εγκαταστάσεις · Υδραυλικά · Ηλεκτρολογικά,,BUILDING_TECHNICAL
+A177,GAMBLING_BETTING,high,casino · Καζίνο · μπόνους,,GAMBLING
+A178,SPORTS_OUTDOORS,high,Σωματείο για την Αστική Ποδηλασία · δράσεις,,SPORTS_RECREATION
+A179,MEDIA_INFORMATION,high,αθλητικ · Ποιοι είμαστε | the match,,MEDIA_PUBLISHING
+A180,SPORTS_OUTDOORS,high,γυμναστήριο · Fitness,,SPORTS_RECREATION
+A181,HEALTH_MEDICAL_THERAPY,high,Χειρουργός · Ουρολόγος · ιατρείο,,MEDICAL_CARE
+A182,HEALTH_MEDICAL_THERAPY,high,Ψυχοθεραπεία · Λογοθεραπεία · αποκατάσταση,,THERAPY_WELLNESS
+A183,INDUSTRY_ENERGY_AGRI,high,Πινακίδων,,INDUSTRIAL_MANUFACTURING
+A184,MEDIA_INFORMATION,high,Ο ανατοκισμός · ενημερωτικό άρθρο επενδύσεων,,MEDIA_PUBLISHING
+A185,HEALTH_MEDICAL_THERAPY,high,Ιατρείο · Γυναικολόγος · Γυναικολογία,,MEDICAL_CARE
+A186,GAMBLING_BETTING,high,Τζόκερ · λοταρίες και πιθανότητες (όχι το domain),DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A187,BEAUTY_PERSONAL_CARE,high,Perfume,,RETAIL_HEALTH_BEAUTY
+A188,EDUCATION_TRAINING,high,Εκπαίδευση · Κατάρτιση · Δημόσια Σ.Α.Ε.Κ.,,EDUCATION_TRAINING
+A189,BUSINESS_FINANCE_FACILITY,high,επιχειρηματικ · B2B · Επαγγελματικές κάρτες,,PROFESSIONAL_BUSINESS
+A190,FASHION_JEWELLERY_GIFTS,low,Οι celebrities επιλέγουν Anna Raxevsky · ρούχα,,RETAIL_FASHION_GIFTS
+A191,PUBLIC_CIVIC_NONPROFIT,high,Σύλλογος · Association,,CIVIC_NONPROFIT
+A192,INSUFFICIENT,high,domain προς πώληση · χωρίς άλλο θέμα,TEMPLATE_OR_PLACEHOLDER,INSUFFICIENT
+A193,ARTS_EVENTS,high,τέχνης · Εκδηλώσεις · Wedding,,ARTS_EVENTS
+A194,AUTOMOTIVE_MARINE,medium,κάρτα στόλου · Καυσίμων,,AUTO_MARINE
+A195,ARTS_EVENTS,medium,Σχολή Χορού,,ARTS_EVENTS
+A196,GAMBLING_BETTING,high,Casino · καζίνο · Μπόνους,,GAMBLING
+A197,INSUFFICIENT,high,domain πωλείται · SEO ιστορικό,TEMPLATE_OR_PLACEHOLDER,INSUFFICIENT
+A198,GAMBLING_BETTING,high,Casino · καζίνο · στοιχήματος,,GAMBLING
+A199,GAMBLING_BETTING,high,Slotoro Καζίνο · μπόνους και παιχνίδια (όχι το domain),DOMAIN_CONTENT_MISMATCH_SUSPECTED,GAMBLING
+A200,AUTOMOTIVE_MARINE,high,Κινητήρες,,AUTO_MARINE
