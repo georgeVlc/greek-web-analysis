@@ -2,7 +2,7 @@
 
 **MSc Practical Data Science · Assignment II, Part B · Team Vlachos–Giannakopoulos**
 
-**Team members:** `TODO: full name — student ID` · `TODO: full name — student ID`
+**Team members:** Georgios Vlachos — f3352606 · Marios Giannakopoulos — f3352616
 
 ---
 
