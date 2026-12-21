@@ -1,88 +1,130 @@
-# Greek Web — Assignment II: Clustering the Greek Web
+# Clustering the Greek Web
 
-A reproducible study of how Greek-web domains can be grouped by the subjects of their collected website text. We compare **lexical TF-IDF**, **multilingual E5-small embeddings**, and **Qwen3-0.6B hidden-state embeddings**, apply documented preprocessing, and benchmark **K-Means, BIRCH, and Leiden** on the same websites.
+MSc Practical Data Science, Assignment II, Part B. Team: Georgios Vlachos and Marios Giannakopoulos.
 
-For the experimental rationale, figures, parameter choices, results, trade-offs, and limitations, see **[Report_Presentation.pdf](Report_Presentation.pdf)**. The report is the main narrative; executed notebooks and scripts retain detailed evidence.
+We group Greek websites by the content of their text. The study compares three representations (**TF-IDF**, **multilingual E5-small embeddings** and **Qwen3-0.6B hidden states**) under three clustering algorithms (**K-Means, BIRCH + Ward and Leiden**), checks the clusters against 200 human-labelled sites, and names them with a small local LLM.
 
-## Status and scope
+## Start here
 
-| Stage | Status |
+- **[notebooks/final_greek_web_partb.ipynb](notebooks/final_greek_web_partb.ipynb)**: the hand-in notebook and full report, saved with all outputs.
+- **[Report_Presentation.pdf](Report_Presentation.pdf)**: the written report as a PDF.
+- **Slides**: [PDF](docs/final_notebook/Greek_Web_Presentation_v2.pdf) and [PowerPoint](docs/final_notebook/Greek_Web_Presentation_Slides_v2.pptx).
+
+## Status and main results
+
+All steps are complete.
+
+| Step | Result |
 | --- | --- |
-| Corpus collection and exploratory data analysis | Completed |
-| TF-IDF and dense embeddings; additional Qwen representation | Completed |
-| Preprocessing and aligned feature export | Completed |
-| Full-corpus clustering benchmark | Completed |
-| Independent human annotation of 200 sites and external validation | **Pending** |
-| Separate LLM-assisted cluster naming and human verification | **Pending** |
+| 1. Data and EDA | 214,389 distinct domains from six team lists; 188,945 (88.1%) have usable text |
+| 2. Representations | TF-IDF, E5-small and Qwen3-0.6B (bonus), on the same sites in the same order |
+| 3. Clustering benchmark | All settings run on 188,924 sites (21 sites with an empty TF-IDF vector are excluded). The representation changes the clusters more than the algorithm does |
+| 4. Ground truth | 200 random sites labelled independently by both members (Cohen's κ = 0.92). E5 with K-Means agrees best with the human topics among the nine selected clusterings (ARI 0.38) |
+| 5. LLM cluster analysis | Qwen3-1.7B proposed names for 103 clusters, and we checked every one. Its subject was kept for 73 |
 
-The shared source inventory contains **214,389 distinct domains** from six team lists. **188,945** have usable collected text; the aligned clustering population is **188,924** after excluding 21 zero-vector TF-IDF sites. All three processed representations and their full-corpus cluster assignments refer to the **same 188,924 hostnames in the same order**. These counts describe the saved study, not a live crawl.
-
-The benchmark explores internal clustering quality and reproducibility. **It does not yet establish which method best matches human website topics.** That requires the reserved, independently annotated 200-site cohort.
+Internal metrics did not predict topical quality: Qwen with K-Means has the best silhouette (0.15) and the worst ARI (0.05).
 
 ## Setup
 
-Target environment: **Linux x86_64, Python 3.12 and [uv](https://docs.astral.sh/uv/)**. A C/C++ toolchain is needed for compiled dependencies such as `hnswlib`. CUDA acceleration is useful for regenerating dense embeddings but is not necessary to read saved notebooks and reports.
+Requires **Linux x86_64, Python 3.12 and [uv](https://docs.astral.sh/uv/)**, plus a C/C++ compiler for `hnswlib` (`sudo apt install build-essential` on Ubuntu/Debian). A GPU is only needed to regenerate the embeddings or the LLM answers.
 
 ```bash
-# Ubuntu/Debian, only if a compiler is missing:
-sudo apt install build-essential
-
-# From the repository root:
 uv sync --locked
 uv run python -m ipykernel install --user --name greek-web-partb --display-name "Greek Web Part B (uv)"
 uv run jupyter lab
 ```
 
-Open the notebooks with the registered kernel. **Do not use “Run All” indiscriminately:** rebuilding Qwen embeddings, the corpus, or full-corpus graphs is expensive and some historical experiments require caches that are not in Git.
+## Restore the data
 
-## Notebooks: what to open
+Databases, vectors and cluster labels are too large for Git. They are published as [GitHub Releases](https://github.com/georgeVlc/greek-web-analysis/releases) and belong under `output/partb/`. From the repository root:
+
+```bash
+mkdir -p release-assets output/partb/representations output/partb/preprocessing_v2
+for tag in corpus-v1 representations-v1 llm-representation-v1 clustering-dataset-v1 \
+           clustering-results-v1 llm-cluster-analysis-v2 preprocessing-audit-v1; do
+  gh release download "$tag" --dir release-assets --skip-existing
+done
+
+mv release-assets/*.sqlite3 output/partb/
+sha256sum -c corpus-v1.sha256
+tar -xf release-assets/greek-web-tfidf-v1.tar -C output/partb/representations
+tar -xf release-assets/greek-web-e5-small-v1.tar -C output/partb/representations
+tar -xf release-assets/greek-web-qwen3-0.6b-v1.tar -C output/partb/representations
+tar -xf release-assets/greek-web-processed-v1.tar -C output/partb/preprocessing_v2
+for f in clustering-v1 llm-analysis-v2 preprocessing-audit-v1; do
+  tar -xzf "release-assets/greek-web-$f.tar.gz"
+done
+```
+
+## Run the final notebook
+
+With the data restored, open the final notebook and choose *Run All*, or rebuild and run it (about 11 minutes):
+
+```bash
+uv run python scripts/build_final_notebook.py --execute
+```
+
+It reads the saved results of the expensive stages (crawl, embeddings, clustering grid, LLM inference) instead of recomputing them. The notebook is generated from the step notebooks and `docs/final_notebook/*.md`. Edit those and rebuild; do not edit it by hand.
+
+## Notebooks
 
 | Notebook | Purpose |
 | --- | --- |
-| `notebooks/01b_text_corpus_eda_revised.ipynb` | Corpus coverage, page availability, quality and page-selection evidence |
-| `notebooks/02_three_representations_deep_evidence.ipynb` | Matched TF-IDF/E5/Qwen representation diagnostics and comparisons |
-| `notebooks/02b_llm_representation.ipynb` | Historical Qwen model, prompt, pooling and token-budget experiments; some search caches are external |
-| `notebooks/03_preprocessing_full_audit.ipynb` | Duplicates, outliers, dimensionality reduction, sensitivity and processed-feature export |
-| `notebooks/04_clustering_benchmark.ipynb` | Main Step 3 full-corpus K-Means/BIRCH/Leiden benchmark and interpretation |
-| `notebooks/04a_graph_leiden_benchmark.ipynb` | In-depth Leiden graph construction, tuning, and sensitivity experiments |
-| `notebooks/01_corpus_eda.ipynb` | Historical collection-stage notebook; its former `scripts/partb_corpus.py` dependency is no longer tracked |
+| `final_greek_web_partb.ipynb` | Hand-in notebook, assembled from the notebooks below |
+| `01_corpus_eda.ipynb` | Domain inventory. Its root check looks for the removed `scripts/partb_corpus.py`, so it does not rerun on its own; the final notebook contains a working version |
+| `01b_text_corpus_eda_revised.ipynb` | Text coverage, page availability and quality |
+| `02_three_representations_deep_evidence.ipynb` | Comparison of the three representations |
+| `02b_llm_representation.ipynb` | Qwen representation: model, prompt and pooling choices (run on a Colab GPU) |
+| `03_preprocessing_full_audit.ipynb` | Duplicates, outliers, dimensionality reduction and feature export |
+| `04_clustering_benchmark.ipynb` | Step 3 benchmark |
+| `04a_graph_leiden_benchmark.ipynb` | Leiden development study on 6,000 sites; its caches are not released |
+| `05_ground_truth_validation.ipynb` | Annotation agreement and external validation |
+| `06_llm_cluster_analysis.ipynb` | LLM cluster names and our review of them |
 
-Core implementations are under `scripts/`: `partb_representations.py`, `partb_llm_representation.py`, `partb_preprocessing.py`, `partb_clustering.py`, and `partb_fetch_text_complete.py`. The `cleanup_greek_web.py` script supports conservative maintenance of local generated artifacts.
+## Scripts
 
-## Data, artifacts, and reproducibility
+| Script | Purpose |
+| --- | --- |
+| `partb_fetch_text_complete.py` | Resumable crawl that fills missing pages |
+| `partb_representations.py`, `partb_llm_representation.py` | TF-IDF and E5; Qwen |
+| `partb_preprocessing.py` | Preprocessing audit and processed matrices |
+| `partb_clustering.py` | Clustering grid (several hours from scratch) |
+| `partb_annotation_export.py` | Exports the 200-site annotation sample |
+| `partb_step5_review_packet.py` | Builds the cluster review page and merges the decisions |
+| `build_final_notebook.py` | Assembles the hand-in notebook |
+| `cleanup_greek_web.py` | Moves generated files to an archive; does nothing without `--apply` |
 
-The six original team lists are tracked under `data/Greek-Web-Domains-main/`. Generated databases, embeddings, label arrays and caches are **not tracked in Git**; see `.gitignore`. Do not assume that cloning the repository downloads these large files.
+## Annotations (Step 4)
 
-Important local paths, when the relevant outputs have been restored or generated:
+Notebook 05 reads all human labels from `annotations/`:
 
-```text
-output/partb/domains.sqlite3                 # Domain inventory
-output/partb/site_text.sqlite3               # Saved extracted webpage text
-output/partb/representations/manifest.csv    # Frozen representation row order and splits
-output/partb/representations/tfidf/          # Sparse TF-IDF shards
-output/partb/representations/dense/          # E5 vectors
-output/partb/representations/llm/            # Qwen vectors
-output/partb/preprocessing_v2/final/         # Retained manifest, row mapping, processed matrices
-output/partb/clustering/                     # Benchmark run records and full-corpus cluster labels
-```
+| File | Content |
+| --- | --- |
+| `annotation_guidelines.md` | Topics and labelling rules |
+| `annotation_sample.csv` | Saved texts of the 200 sites, as shown to both annotators |
+| `Vlachos.csv`, `Giannakopoulos.csv` | Independent labels. `primary_topic` is the 15-topic label; `specific_subtopic` (Vlachos only) is the finer one |
+| `final.csv` | Reconciled labels, used as ground truth |
+| `annotation_keys_PRIVATE.csv` | Links each `site_id` to its host and `processed_row`; kept from the annotators while they labelled |
+| `annotation_manifest.json` | Fixed mappings from 26 to 15 to 9 topics |
 
-Recover released datasets and saved outputs from the repository's [GitHub Releases](https://github.com/georgeVlc/greek-web-analysis/releases) as needed. Releases include the corpus, representation exports and clustering artifacts. `corpus-v1.sha256` is preserved to verify corpus-file integrity; maintain the published manifests and SHA-256 checks before reusing local downloads.
+- The 200 sites are a random split (seed `3352606`) reserved before clustering, and were not used to tune it.
+- Scores exclude sites labelled `OTHER` or `INSUFFICIENT`, leaving 192. Noise points (`-1`) count as singletons.
+- The 26-topic labels are one annotator's opinion, so they only test sensitivity to topic granularity.
+- The topics were refined after reading these 200 texts, so the label set is not fully independent of the sample. Cluster results were not used to define them.
 
-To compare methods or perform the upcoming external validation, **join by hostname or verified row mapping**; do not rely on row numbers across independently generated files. The annotation cohort was reserved before clustering and must not be used to tune parameters.
+## Tests
 
-## Testing
+The smoke tests use synthetic data and are plain scripts. Run them directly, because `pytest` finds no test functions in them:
 
 ```bash
-uv run pytest -q
+uv run python tests/test_preprocessing_smoke.py
+uv run python tests/test_clustering_smoke.py
+uv run python tests/test_notebook_smoke.py
 ```
 
-The obsolete collection-stage test `tests/test_phase1.py` was removed because it imported `scripts/partb_corpus.py`, which is no longer in the repository. Remaining tests exercise the supported processing and clustering code. Some notebook smoke checks may produce non-interactive Matplotlib warnings.
+## Limitations
 
-## Interpretation and limitations
-
-- Internal silhouette, stability, Davies–Bouldin, modularity, or cluster balance each measure **different properties**; no single one proves human-recognizable topics. Compare values only under appropriate common evaluation protocols.
-- TF-IDF can identify distinctive lexical subtopics; E5 encodes related wording; Qwen contributes a different contextual representation, but the representations use different text budgets and geometries.
-- Clustering algorithms can return different numbers of groups. Assess fragmentation, merging, stability and representative website text rather than matching cluster ID numbers.
-- The full-corpus benchmark is complete; the planned **independent two-person annotation of 200 sites** will supply external ARI/AMI and label-based plots. A later **LLM cluster-naming agent** is a separate task, not the same as generating Qwen embeddings.
-
-See the [analytical report](Report_Presentation.pdf) and the executed notebooks for exact sample sizes, settings, figures, and qualified conclusions.
+- Results describe the sites we could read: 11.9% of the inventory has no usable text, and many sites are thin or placeholders.
+- Clusters overlap, and scores on 200 sites are noisy for small topics.
+- Metrics are not directly comparable across representations.
+- Join results by hostname or `row_mapping.csv`, not by row number across files.
