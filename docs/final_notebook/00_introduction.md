@@ -30,6 +30,6 @@
 | Step 4 | 200-site annotation, Cohen's κ, ARI of every Step 3 algorithm | 20% |
 | Step 5 | LLM cluster naming and verification | 15% |
 
-**How to run it.** The data is too large for the repository and is published as GitHub releases of the team repository: `corpus-v1`, `representations-v1`, `llm-representation-v1`, `clustering-dataset-v1`, `clustering-results-v1` and `llm-cluster-analysis-v1`. Unpack them into `output/partb/`, then run `uv sync`, register the kernel with `uv run python -m ipykernel install --user --name greek-web-partb --display-name "Greek Web Part B (uv)"`, and *Run All*.
+**How to run it.** The data is too large for the repository and is published as GitHub releases of the team repository: `corpus-v1`, `representations-v1`, `llm-representation-v1`, `clustering-dataset-v1`, `clustering-results-v1`, `llm-cluster-analysis-v2` and `preprocessing-audit-v1`. Unpack them into `output/partb/`, then run `uv sync`, register the kernel with `uv run python -m ipykernel install --user --name greek-web-partb --display-name "Greek Web Part B (uv)"`, and *Run All*.
 
 The expensive stages read their saved results instead of recomputing them: the crawl (days), the representation exports (GPU hours), the Step 3 grid (several hours) and the Qwen inference (GPU). Their switches are left off, and each step starts from a clean namespace (`%reset`). Random seeds are fixed everywhere (project seed `3352606`). This notebook is assembled from the step notebooks by `scripts/build_final_notebook.py`.
